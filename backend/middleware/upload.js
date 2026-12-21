@@ -1,4 +1,3 @@
-
 const multer = require("multer");
 const path = require("path");
 const fs = require("fs");
@@ -15,7 +14,7 @@ const storage = multer.diskStorage({
   },
   filename: (req, file, cb) => {
     const uniqueName = `${Date.now()}-${Math.round(
-      Math.random() * 1e9
+      Math.random() * 1e9,
     )}${path.extname(file.originalname).toLowerCase()}`;
 
     cb(null, uniqueName);

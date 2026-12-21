@@ -1,4 +1,3 @@
-
 import React from "react";
 import BookingSidebar from "../../components/bookings/BookingSidebar";
 import "./HomePage.css";
@@ -6,10 +5,7 @@ import "./HomePage.css";
 function HomePage({ onNavigate }) {
   return (
     <div className="home-layout">
-<BookingSidebar
-  activePage="Bookings"
-  onNavigate={onNavigate}
-/>
+      <BookingSidebar activePage="Bookings" onNavigate={onNavigate} />
 
       <main className="home-main">
         <h1>Good afternoon, Aanya</h1>

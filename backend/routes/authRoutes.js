@@ -14,13 +14,10 @@ const bcrypt = require("bcryptjs");
 
 const jwt = require("jsonwebtoken");
 
-// Temporary OTP storage for development
 const otpStore = new Map();
 
 const verifiedMobileStore = new Set();
 
-
-// Email login
 router.post("/login", async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -45,10 +42,7 @@ router.post("/login", async (req, res) => {
       });
     }
 
-    const isPasswordValid = await bcrypt.compare(
-      password,
-      user.password
-    );
+    const isPasswordValid = await bcrypt.compare(password, user.password);
 
     if (!isPasswordValid) {
       return res.status(401).json({
@@ -57,19 +51,15 @@ router.post("/login", async (req, res) => {
       });
     }
 
-    const token = jwt.sign(
-  { userId: user._id },
-  process.env.JWT_SECRET,
-  { expiresIn: "7d" }
-);
+    const token = jwt.sign({ userId: user._id }, process.env.JWT_SECRET, {
+      expiresIn: "7d",
+    });
 
     return res.status(200).json({
       success: true,
       message: "Login successful.",
       token,
-      nextScreen: user.isProfileCompleted
-        ? "preview"
-        : "profile",
+      nextScreen: user.isProfileCompleted ? "preview" : "profile",
       user: {
         id: user._id,
         email: user.email,
@@ -90,7 +80,6 @@ router.post("/login", async (req, res) => {
   }
 });
 
-// Check whether an email already exists
 router.post("/check-email", async (req, res) => {
   try {
     const { email } = req.body;
@@ -122,7 +111,6 @@ router.post("/check-email", async (req, res) => {
   }
 });
 
-// Send OTP to mobile number
 router.post("/send-otp", async (req, res) => {
   try {
     const { mobile } = req.body;
@@ -158,9 +146,6 @@ router.post("/send-otp", async (req, res) => {
   }
 });
 
-
-
-// Verify OTP
 router.post("/verify-otp", async (req, res) => {
   try {
     const { mobile, otp } = req.body;
@@ -204,21 +189,17 @@ router.post("/verify-otp", async (req, res) => {
       });
     }
 
-    // OTP verified successfully
     otpStore.delete(mobile);
 
     verifiedMobileStore.add(mobile);
 
     const existingUser = await User.findOne({ mobile });
     const token = existingUser
-  ? jwt.sign(
-      { userId: existingUser._id },
-      process.env.JWT_SECRET,
-      { expiresIn: "7d" }
-    )
-  : null;
+      ? jwt.sign({ userId: existingUser._id }, process.env.JWT_SECRET, {
+          expiresIn: "7d",
+        })
+      : null;
 
-    // Existing user with completed profile
     if (existingUser && existingUser.isProfileCompleted) {
       return res.status(200).json({
         success: true,
@@ -230,7 +211,6 @@ router.post("/verify-otp", async (req, res) => {
       });
     }
 
-    // New user or existing user with incomplete profile
     return res.status(200).json({
       success: true,
       message: "Mobile number verified successfully.",
@@ -238,7 +218,6 @@ router.post("/verify-otp", async (req, res) => {
       profileCompleted: false,
       nextScreen: "profile",
     });
-
   } catch (error) {
     console.error("Verify OTP error:", error);
 
@@ -249,7 +228,6 @@ router.post("/verify-otp", async (req, res) => {
   }
 });
 
-// Create or complete user profile
 router.post("/create-profile", async (req, res) => {
   try {
     const {
@@ -262,7 +240,6 @@ router.post("/create-profile", async (req, res) => {
       profilePhoto,
     } = req.body;
 
-    // Validate profile fields
     if (
       !firstName?.trim() ||
       !lastName?.trim() ||
@@ -285,7 +262,6 @@ router.post("/create-profile", async (req, res) => {
     let user;
     let hashedPassword;
 
-    // Email registration
     if (email) {
       const normalizedEmail = email.trim().toLowerCase();
 
@@ -324,9 +300,7 @@ router.post("/create-profile", async (req, res) => {
         email: normalizedEmail,
         password: hashedPassword,
       });
-    }
-    // Mobile registration
-    else if (mobile) {
+    } else if (mobile) {
       if (!verifiedMobileStore.has(mobile)) {
         return res.status(401).json({
           success: false,
@@ -346,7 +320,6 @@ router.post("/create-profile", async (req, res) => {
       });
     }
 
-    // Check username availability
     const existingUsername = await User.findOne({
       username: username.trim().toLowerCase(),
       _id: { $ne: user._id },
@@ -367,11 +340,9 @@ router.post("/create-profile", async (req, res) => {
 
     await user.save();
 
-    const token = jwt.sign(
-  { userId: user._id },
-  process.env.JWT_SECRET,
-  { expiresIn: "7d" }
-);
+    const token = jwt.sign({ userId: user._id }, process.env.JWT_SECRET, {
+      expiresIn: "7d",
+    });
 
     if (mobile) {
       verifiedMobileStore.delete(mobile);
@@ -395,15 +366,15 @@ router.post("/create-profile", async (req, res) => {
   } catch (error) {
     console.error("Profile creation error:", error);
 
-if (error.code === 11000) {
-  console.error("Duplicate key details:", error.keyPattern);
-  console.error("Duplicate key value:", error.keyValue);
+    if (error.code === 11000) {
+      console.error("Duplicate key details:", error.keyPattern);
+      console.error("Duplicate key value:", error.keyValue);
 
-  return res.status(409).json({
-    success: false,
-    message: "Duplicate field detected. Check backend terminal.",
-  });
-}
+      return res.status(409).json({
+        success: false,
+        message: "Duplicate field detected. Check backend terminal.",
+      });
+    }
 
     return res.status(500).json({
       success: false,
@@ -412,7 +383,6 @@ if (error.code === 11000) {
   }
 });
 
-// Upload profile photo
 router.post("/upload-photo", (req, res) => {
   upload.single("profilePhoto")(req, res, (error) => {
     if (error) {
@@ -440,8 +410,6 @@ router.post("/upload-photo", (req, res) => {
   });
 });
 
-
-// Forgot Password
 router.post("/forgot-password", async (req, res) => {
   try {
     const { email } = req.body;
@@ -456,7 +424,6 @@ router.post("/forgot-password", async (req, res) => {
     const normalizedEmail = email.trim().toLowerCase();
     const user = await User.findOne({ email: normalizedEmail });
 
-    // Use the same response whether the account exists or not.
     if (!user) {
       return res.status(200).json({
         success: true,
@@ -476,8 +443,7 @@ router.post("/forgot-password", async (req, res) => {
 
     await user.save();
 
-    const resetLink =
-      `${process.env.FRONTEND_URL}/reset-password?token=${resetToken}`;
+    const resetLink = `${process.env.FRONTEND_URL}/reset-password?token=${resetToken}`;
 
     const { error } = await resend.emails.send({
       from: "Creators.app <onboarding@resend.dev>",
@@ -527,8 +493,6 @@ router.post("/forgot-password", async (req, res) => {
   }
 });
 
-
-// Reset Password
 router.post("/reset-password", async (req, res) => {
   try {
     const { token, newPassword } = req.body;
@@ -540,8 +504,7 @@ router.post("/reset-password", async (req, res) => {
       });
     }
 
-    const passwordRegex =
-      /^(?=.*[A-Za-z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
+    const passwordRegex = /^(?=.*[A-Za-z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
 
     if (!passwordRegex.test(newPassword)) {
       return res.status(400).json({
@@ -551,10 +514,7 @@ router.post("/reset-password", async (req, res) => {
       });
     }
 
-    const hashedToken = crypto
-      .createHash("sha256")
-      .update(token)
-      .digest("hex");
+    const hashedToken = crypto.createHash("sha256").update(token).digest("hex");
 
     const user = await User.findOne({
       resetPasswordToken: hashedToken,
@@ -587,6 +547,5 @@ router.post("/reset-password", async (req, res) => {
     });
   }
 });
-
 
 module.exports = router;

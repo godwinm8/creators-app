@@ -6,7 +6,6 @@ const bookingRoutes = require("./routes/bookingRoutes");
 const express = require("express");
 const cors = require("cors");
 
-
 const connectDB = require("./config/db");
 
 const app = express();
@@ -21,7 +20,7 @@ app.use("/api/bookings", bookingRoutes);
 app.get("/", (req, res) => {
   res.json({
     success: true,
-    message: "Creators.app API is running!"
+    message: "Creators.app API is running!",
   });
 });
 

@@ -81,43 +81,43 @@ function AuthPage({ onPreviewChange }) {
   const [activeDashboardPage, setActiveDashboardPage] = useState("Bookings");
   const [showCallNotification, setShowCallNotification] = useState(false);
   const [showCallLobby, setShowCallLobby] = useState(false);
-const [bookingSetupCompleted, setBookingSetupCompleted] = useState(false);
-const [bookingStatusLoading, setBookingStatusLoading] = useState(false);
-useEffect(() => {
-  if (!showBookings) return;
+  const [bookingSetupCompleted, setBookingSetupCompleted] = useState(false);
+  const [bookingStatusLoading, setBookingStatusLoading] = useState(false);
+  useEffect(() => {
+    if (!showBookings) return;
 
-  const fetchBookingSetupStatus = async () => {
-    const token = localStorage.getItem("authToken");
+    const fetchBookingSetupStatus = async () => {
+      const token = localStorage.getItem("authToken");
 
-    if (!token) return;
+      if (!token) return;
 
-    try {
-      setBookingStatusLoading(true);
+      try {
+        setBookingStatusLoading(true);
 
-      const response = await fetch(
-        "http://localhost:5000/api/bookings/setup-status",
-        {
-          method: "GET",
-          headers: {
-            Authorization: `Bearer ${token}`,
+        const response = await fetch(
+          "http://localhost:5000/api/bookings/setup-status",
+          {
+            method: "GET",
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
           },
+        );
+
+        const data = await response.json();
+
+        if (response.ok && data.success) {
+          setBookingSetupCompleted(data.bookingSetupCompleted);
         }
-      );
-
-      const data = await response.json();
-
-      if (response.ok && data.success) {
-        setBookingSetupCompleted(data.bookingSetupCompleted);
+      } catch (error) {
+        console.error("Booking setup status error:", error);
+      } finally {
+        setBookingStatusLoading(false);
       }
-    } catch (error) {
-      console.error("Booking setup status error:", error);
-    } finally {
-      setBookingStatusLoading(false);
-    }
-  };
+    };
 
-  fetchBookingSetupStatus();
-},[showBookings]);
+    fetchBookingSetupStatus();
+  }, [showBookings]);
   const [callHasStarted, setCallHasStarted] = useState(false);
 
   const reminderShownRef = useRef(false);
@@ -537,10 +537,9 @@ useEffect(() => {
       if (data.nextScreen === "profile") {
         setScreen("profile");
       } else if (data.nextScreen === "preview") {
-  localStorage.setItem("authToken", data.token);
-  setScreen("website-preview");
-}
-        else {
+        localStorage.setItem("authToken", data.token);
+        setScreen("website-preview");
+      } else {
         updateError("Unable to proceed. Please try again.");
       }
     } catch (error) {
@@ -990,9 +989,9 @@ useEffect(() => {
 
       console.log("Profile created:", data.user);
 
-localStorage.setItem("authToken", data.token);
+      localStorage.setItem("authToken", data.token);
 
-setScreen("website-preview");
+      setScreen("website-preview");
     } catch (error) {
       console.error("Profile creation failed:", error);
       updateError("Unable to connect. Please try again.");
@@ -1516,8 +1515,8 @@ setScreen("website-preview");
   );
 
   if (showBookings && bookingStatusLoading) {
-  return <div>Loading your bookings...</div>;
-}
+    return <div>Loading your bookings...</div>;
+  }
 
   if (showBookings) {
     return (
@@ -1527,34 +1526,34 @@ setScreen("website-preview");
         ) : (
           <BookingsPage
             onNavigate={setActiveDashboardPage}
-            initialScreen={
-  bookingSetupCompleted ? "dashboard" : "intro"
-}
+            initialScreen={bookingSetupCompleted ? "dashboard" : "intro"}
             onJoinCall={() => {
               setCallHasStarted(true);
               setShowCallNotification(true);
             }}
             onSetupComplete={async () => {
-  const token = localStorage.getItem("authToken");
+              const token = localStorage.getItem("authToken");
 
-  const response = await fetch(
-    "http://localhost:5000/api/bookings/setup-complete",
-    {
-      method: "PATCH",
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    }
-  );
+              const response = await fetch(
+                "http://localhost:5000/api/bookings/setup-complete",
+                {
+                  method: "PATCH",
+                  headers: {
+                    Authorization: `Bearer ${token}`,
+                  },
+                },
+              );
 
-  const data = await response.json();
+              const data = await response.json();
 
-  if (!response.ok || !data.success) {
-    throw new Error(data.message || "Unable to save booking setup.");
-  }
+              if (!response.ok || !data.success) {
+                throw new Error(
+                  data.message || "Unable to save booking setup.",
+                );
+              }
 
-  setBookingSetupCompleted(true);
-}}
+              setBookingSetupCompleted(true);
+            }}
           />
         )}
 

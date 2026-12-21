@@ -1,4 +1,3 @@
-
 import "./LandingPage.css";
 
 function LandingPage({ onOpenAuth }) {
@@ -15,26 +14,18 @@ function LandingPage({ onOpenAuth }) {
         </nav>
 
         <div className="landing-actions">
-          <button
-            className="sign-in-link"
-            onClick={onOpenAuth}
-          >
+          <button className="sign-in-link" onClick={onOpenAuth}>
             Sign In
           </button>
 
-          <button
-            className="join-button"
-            onClick={onOpenAuth}
-          >
+          <button className="join-button" onClick={onOpenAuth}>
             Join as a Creator
           </button>
         </div>
       </header>
 
       <main className="landing-hero">
-        <p className="hero-eyebrow">
-          PLACEHOLDER EYEBROW TEXT
-        </p>
+        <p className="hero-eyebrow">PLACEHOLDER EYEBROW TEXT</p>
 
         <h1>
           Lo-Fi Dummy Headline Goes
@@ -49,21 +40,12 @@ function LandingPage({ onOpenAuth }) {
         </p>
 
         <div className="hero-buttons">
-          <button
-            className="get-started-button"
-            
-          >
-            Get Started
-          </button>
+          <button className="get-started-button">Get Started</button>
 
-          <button className="learn-more-button">
-            Learn More
-          </button>
+          <button className="learn-more-button">Learn More</button>
         </div>
 
-        <div className="hero-image-placeholder">
-          IMAGE PLACEHOLDER
-        </div>
+        <div className="hero-image-placeholder">IMAGE PLACEHOLDER</div>
       </main>
     </div>
   );

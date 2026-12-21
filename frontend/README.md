@@ -1,16 +1,95 @@
-# React + Vite
+# Creators.app – Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The frontend application for Creators.app, built using React.js and JavaScript with Vite.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Email and mobile authentication interfaces.
+- OTP verification flow.
+- User profile creation.
+- Creator website preview.
+- Website appearance customization.
+- Booking dashboard.
+- Availability and pricing configuration.
+- Booking setup persistence through backend APIs.
+- Responsive application interfaces.
 
-## React Compiler
+## Technology Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React.js
+- JavaScript (ES6+)
+- Vite
+- HTML5
+- CSS3
+- React Hooks
+- Lucide React
+- REST API integration
 
-## Expanding the ESLint configuration
+## Folder Structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```text
+frontend/
+├── public/
+├── src/
+│   ├── assets/
+│   ├── components/
+│   │   └── bookings/
+│   │       ├── BookingSidebar.jsx
+│   │       └── BookingSidebar.css
+│   ├── pages/
+│   │   ├── Auth/
+│   │   ├── Bookings/
+│   │   ├── Home/
+│   │   └── Landing/
+│   ├── App.jsx
+│   ├── App.css
+│   ├── index.css
+│   └── main.jsx
+├── index.html
+├── package.json
+└── vite.config.js
+```
+
+## Installation
+
+```bash
+npm install
+```
+
+## Development
+
+```bash
+npm run dev
+```
+
+The application runs at the local Vite development URL, usually `http://localhost:5173`.
+
+## Backend Configuration
+
+The frontend communicates with the backend through REST APIs.
+
+Local backend URL:
+
+```text
+http://localhost:5000
+```
+
+For deployment, configure the frontend API base URL to point to the production backend.
+
+## Production Build
+
+```bash
+npm run build
+```
+
+## Code Quality
+
+Check for unused files, dependencies, and exports:
+
+```bash
+npx knip
+```
+
+## Related Documentation
+
+See the [main project README](../README.md) and [backend documentation](../backend/README.md).

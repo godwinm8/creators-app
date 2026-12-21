@@ -10,9 +10,7 @@ function App() {
 
   const isResetRoute = window.location.pathname === "/reset-password";
 
-  const resetToken = new URLSearchParams(
-    window.location.search
-  ).get("token");
+  const resetToken = new URLSearchParams(window.location.search).get("token");
 
   const handleOpenAuth = () => {
     setShowAuth(true);
@@ -22,33 +20,32 @@ function App() {
     setShowAuth(false);
   };
 
- if (isResetRoute) {
+  if (isResetRoute) {
+    return (
+      <ResetPassword
+        token={resetToken}
+        onResetComplete={() => {
+          window.history.replaceState({}, "", "/");
+          setShowAuth(true);
+        }}
+      />
+    );
+  }
+
   return (
-    <ResetPassword
-      token={resetToken}
-      onResetComplete={() => {
-        window.history.replaceState({}, "", "/");
-        setShowAuth(true);
-      }}
-    />
+    <div className="app">
+      {!(showAuth && isWebsitePreview) && (
+        <LandingPage onOpenAuth={handleOpenAuth} />
+      )}
+
+      {showAuth && (
+        <AuthPage
+          onClose={handleCloseAuth}
+          onPreviewChange={setIsWebsitePreview}
+        />
+      )}
+    </div>
   );
 }
 
-return (
-  <div className="app">
-    {!(showAuth && isWebsitePreview) && (
-      <LandingPage onOpenAuth={handleOpenAuth} />
-    )}
-
-    {showAuth && (
-      <AuthPage
-        onClose={handleCloseAuth}
-        onPreviewChange={setIsWebsitePreview}
-      />
-    )}
-  </div>
-);
-}
-
 export default App;
-

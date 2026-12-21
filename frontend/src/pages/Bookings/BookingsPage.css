@@ -30,8 +30,6 @@
   margin: 5px 0 0;
 }
 
-/* HERO */
-
 .booking-hero {
   width: 100%;
   height: 363px;
@@ -96,8 +94,6 @@
   font-size: 12px;
 }
 
-/* RIGHT-SIDE ILLUSTRATION */
-
 .hero-preview {
   width: 300px;
   flex-shrink: 0;
@@ -160,9 +156,6 @@
   padding: 9px 17px;
   border-radius: 8px;
 }
-
-
-/* GET STARTED */
 
 .booking-get-started {
   margin-top: 30px;
@@ -228,8 +221,6 @@
   cursor: pointer;
 }
 
-/* RESPONSIVE */
-
 @media (max-width: 900px) {
   .booking-hero {
     padding: 30px;
@@ -264,7 +255,6 @@
   }
 }
 
-
 .request-preview {
   transform: translateY(-25px) rotate(4deg);
 }
@@ -280,10 +270,6 @@
 .brand-request {
   transform: translateY(-14px);
 }
-
-
-
-/* C1 BOOKINGS DASHBOARD */
 
 .bookings-main {
   flex: 1;
@@ -642,7 +628,7 @@
 .c1-next-call > small {
   display: block;
   margin-top: 9px;
-  /* text-align: center; */
+
   color: #999;
   font-size: 10px;
 }
@@ -854,11 +840,6 @@
   }
 }
 
-
-
-
-/* C1 — Original Figma dashboard layout */
-
 .bookings-main.c1-dashboard {
   padding: 32px 34px;
   background: #fff;
@@ -977,7 +958,7 @@
 
 .c1-section-heading > strong {
   font-size: 11px;
-  letter-spacing: .5px;
+  letter-spacing: 0.5px;
   color: #626168;
 }
 
@@ -1049,7 +1030,6 @@
 }
 
 .c1-price {
-  
   color: #222;
 }
 
@@ -1061,7 +1041,7 @@
 
 .c1-request-date {
   display: flex;
-  align-items: center ;
+  align-items: center;
   gap: 7px;
   margin-top: 17px;
   font-size: 12px;
@@ -1318,7 +1298,6 @@
   white-space: nowrap;
   font-size: 12px;
   cursor: pointer;
-  
 }
 
 @media (max-width: 1100px) {
@@ -1346,9 +1325,6 @@
     flex-wrap: wrap;
   }
 }
-
-
-/* C23 — Fan booking details side panel */
 
 .c23-overlay {
   position: fixed;
@@ -1583,9 +1559,6 @@
   }
 }
 
-
-
-/* C32 - Decline success toast */
 .c1-toast.c32-toast {
   position: fixed;
   left: 50%;
@@ -1643,9 +1616,6 @@
   font-size: 17px;
   cursor: pointer;
 }
-
-
-/* C32 - Dashboard summary cards */
 
 .c32-summary-grid {
   display: grid;
@@ -1710,7 +1680,6 @@
   font-weight: 650;
 }
 
-/* Responsive */
 @media (max-width: 700px) {
   .c32-summary-grid {
     gap: 9px;
@@ -1721,9 +1690,6 @@
     padding: 11px;
   }
 }
-
-
-/* C32 - Final dashboard alignment refinements */
 
 .c1-dashboard-grid {
   grid-template-columns: minmax(0, 2.05fr) minmax(320px, 0.95fr);
@@ -1767,7 +1733,6 @@
   padding: 6px 13px;
 }
 
-
 .c1-stat-top {
   display: grid;
   grid-template-columns: 22px 1fr;
@@ -1799,10 +1764,7 @@
   color: #66656c;
   font-size: 12px;
   line-height: 1.5;
-
 }
-
-/* C32 - Final spacing adjustments */
 
 .c1-stat-card {
   min-height: 124px;
@@ -1851,10 +1813,7 @@
   white-space: nowrap;
 }
 
-/* C32 - Request card alignment */
-
 .c1-request-subtitle {
- 
   line-height: 1.4;
 }
 
@@ -1870,8 +1829,6 @@
 .c1-request-top {
   align-items: center;
 }
-
-/* C32 - Request card final refinements */
 
 .c1-avatar {
   width: 26px;
@@ -1891,15 +1848,12 @@
   border-radius: 10px;
 }
 
-/* C32 - Final request header alignment */
-
 .c1-request-top {
   transform: translateY(-8px);
 }
 
 .c1-request-subtitle {
   top: -8px;
-  
 }
 
 .c1-avatar {
@@ -1921,7 +1875,6 @@
   flex-shrink: 0;
 }
 
-/* C36 - Decline request modal */
 .c36-modal {
   position: relative;
   width: 560px;
@@ -2095,7 +2048,6 @@
   color: #fff;
 }
 
-/* C36 - Centered modal overlay */
 .c36-overlay {
   position: fixed;
   inset: 0;
@@ -2136,7 +2088,6 @@
   margin-top: 19px;
 }
 
-/* C36 - Final vertical spacing */
 .c36-modal {
   min-height: 542px;
   display: flex;
@@ -2164,16 +2115,13 @@
   margin-top: 22px;
 }
 
-/* C48 - Upcoming call join window */
-
 .c48-starts-status {
   display: flex;
   align-items: center;
   gap: 5px;
   padding: 6px 10px;
   border-radius: 20px;
-  /* background: #e8f8ef;
-  color: #26945b; */
+
   font-size: 11px;
   font-weight: 600;
   white-space: nowrap;
@@ -2237,9 +2185,6 @@
   font-weight: 600;
   box-sizing: border-box;
 }
-
-/* C49 - Cancel all upcoming calls popup */
-
 
 .c49-cancel-all {
   display: block;
@@ -2312,9 +2257,6 @@
   color: white;
 }
 
-
-
-/* C50 - Live call status */
 .c50-live-status {
   display: flex;
   align-items: center;
@@ -2348,9 +2290,6 @@
   cursor: pointer;
 }
 
-
-
-/* C50 - Live now card */
 .c50-live-card {
   padding: 18px;
   background: #171719;
@@ -2435,8 +2374,6 @@
   font-size: 10px;
 }
 
-
-/* C50 - Upcoming live booking row alignment */
 .c1-upcoming-list > .c1-upcoming-row {
   display: grid;
   grid-template-columns: 54px 28px minmax(200px, 1fr) auto auto auto;
@@ -2459,16 +2396,6 @@
   justify-self: center;
   flex-shrink: 0;
 }
-
-/* .c50-live-join {
-  justify-self: end;
-  width: 84px;
-  min-width: 84px;
-  height: 34px;
-  justify-content: center;
-  white-space: nowrap;
-} */
-
 
 .c50-next-call-time {
   width: 100%;
@@ -2580,7 +2507,6 @@
   background: #cf383e;
 }
 
-
 .c1-header-left {
   flex: 1;
   min-width: 220px;
@@ -2634,8 +2560,6 @@
   white-space: nowrap;
   cursor: pointer;
 }
-
-
 
 .c1-header {
   display: flex;
