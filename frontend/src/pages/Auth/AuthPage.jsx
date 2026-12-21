@@ -95,7 +95,7 @@ function AuthPage({ onPreviewChange }) {
         setBookingStatusLoading(true);
 
         const response = await fetch(
-          "${import.meta.env.VITE_API_URL}/api/bookings/setup-status",
+         `${import.meta.env.VITE_API_URL}/api/bookings/setup-status`,
           {
             method: "GET",
             headers: {
@@ -259,7 +259,7 @@ function AuthPage({ onPreviewChange }) {
 
       try {
         const response = await fetch(
-          "${import.meta.env.VITE_API_URL}/api/auth/check-email",
+          `${import.meta.env.VITE_API_URL}/api/auth/check-email`,
           {
             method: "POST",
             headers: {
@@ -297,7 +297,7 @@ function AuthPage({ onPreviewChange }) {
     }
 
     try {
-      const response = await fetch("${import.meta.env.VITE_API_URL}/api/auth/send-otp", {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/auth/send-otp`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -333,7 +333,7 @@ function AuthPage({ onPreviewChange }) {
     }
 
     try {
-      const response = await fetch("${import.meta.env.VITE_API_URL}/api/auth/login", {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/auth/login`,{
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -379,7 +379,7 @@ function AuthPage({ onPreviewChange }) {
       resetError();
 
       const response = await fetch(
-        "${import.meta.env.VITE_API_URL}/api/auth/forgot-password",
+        `${import.meta.env.VITE_API_URL}/api/auth/forgot-password`,
         {
           method: "POST",
           headers: {
@@ -477,7 +477,7 @@ function AuthPage({ onPreviewChange }) {
     if (resendTimer > 0) return;
 
     try {
-      const response = await fetch("${import.meta.env.VITE_API_URL}/api/auth/send-otp", {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/auth/send-otp`,{
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -512,7 +512,7 @@ function AuthPage({ onPreviewChange }) {
 
     try {
       const response = await fetch(
-        "${import.meta.env.VITE_API_URL}/api/auth/verify-otp",
+       `${import.meta.env.VITE_API_URL}/api/auth/verify-otp`,
         {
           method: "POST",
           headers: {
@@ -970,7 +970,7 @@ function AuthPage({ onPreviewChange }) {
       }
 
       const response = await fetch(
-        "${import.meta.env.VITE_API_URL}/api/auth/create-profile",
+        `${import.meta.env.VITE_API_URL}/api/auth/create-profile`,
         {
           method: "POST",
           headers: {
@@ -1051,7 +1051,7 @@ function AuthPage({ onPreviewChange }) {
     formData.append("profilePhoto", file);
 
     const response = await fetch(
-      "${import.meta.env.VITE_API_URL}/api/auth/upload-photo",
+      `${import.meta.env.VITE_API_URL}/api/auth/upload-photo`,
       {
         method: "POST",
         body: formData,
@@ -1535,7 +1535,7 @@ function AuthPage({ onPreviewChange }) {
               const token = localStorage.getItem("authToken");
 
               const response = await fetch(
-                "${import.meta.env.VITE_API_URL}/api/bookings/setup-complete",
+                `${import.meta.env.VITE_API_URL}/api/bookings/setup-complete`,
                 {
                   method: "PATCH",
                   headers: {
