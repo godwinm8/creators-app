@@ -71,7 +71,7 @@ The frontend communicates with the backend through REST APIs.
 Local backend URL:
 
 ```text
-http://localhost:5000
+https://creators-app-w7sc.onrender.com
 ```
 
 For deployment, configure the frontend API base URL to point to the production backend.
